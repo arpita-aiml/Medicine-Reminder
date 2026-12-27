@@ -1,0 +1,10 @@
+{
+  "name": "Medicine Reminder",
+  "short_name": "Reminders",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3f7f5",
+  "theme_color": "#237a57",
+  "description": "A simple daily medicine reminder."
+}

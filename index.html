@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="manifest.json">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Reminder</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Medicine Reminder</h1>
+    <p>Keep track of your daily medicines.</p>
+  </header>
+
+  <main>
+  <h2>Today's reminders</h2>
+
+  <form id="reminder-form">
+    <label for="medicine-name">Medicine name</label>
+    <input
+      type="text"
+      id="medicine-name"
+      placeholder="For example, Vitamin C"
+      required
+    >
+
+    <label for="medicine-time">Reminder time</label>
+    <input type="time" id="medicine-time" required>
+
+    <button type="submit">Add reminder</button>
+  </form>
+
+  <ul id="reminder-list"></ul>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
