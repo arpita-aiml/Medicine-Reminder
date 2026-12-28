@@ -47,3 +47,62 @@ form.addEventListener("submit", function (event) {
 });
 
 showReminders();
+// Notification and alarm system
+
+let audioContext;
+
+function playAlarm() {
+    try {
+        audioContext = audioContext ||
+            new (window.AudioContext || window.webkitAudioContext)();
+
+        audioContext.resume();
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.frequency.value = 800;
+        gain.gain.value = 0.2;
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 1);
+
+    } catch (error) {
+        console.log("Sound unavailable:", error);
+    }
+}
+
+const alerted = new Set();
+
+setInterval(function () {
+
+    const now = new Date();
+
+    const currentTime =
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+    reminders.forEach(function (reminder) {
+
+        const key = now.toDateString() + reminder.name + reminder.time;
+
+        if (reminder.time === currentTime && !alerted.has(key)) {
+
+            alerted.add(key);
+
+            if ("Notification" in window &&
+                Notification.permission === "granted") {
+
+                new Notification("Medicine Reminder", {
+                    body: "Time for: " + reminder.name
+                });
+            }
+
+            playAlarm();
+        }
+    });
+
+}, 15000);
