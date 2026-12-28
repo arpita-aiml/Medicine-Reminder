@@ -74,7 +74,13 @@ function playAlarm() {
         console.log("Sound unavailable:", error);
     }
 }
-
+// Request notification permission when adding a reminder
+form.addEventListener("submit", async function () {
+if ("Notification" in window &&
+Notification.permission === "default") {
+await Notification.requestPermission();
+}
+});
 const alerted = new Set();
 
 setInterval(function () {
